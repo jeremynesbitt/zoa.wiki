@@ -88,9 +88,7 @@ The image plane is defined last.
        
  ```
  
-
-
- In the next part of this example, we will optimize the conic constant to minimize spherical aberration.  Even though we could analytically calculate this, for the sake of introducing the optimization features it is included here.
+Next we will add a solve to ensure the thickness between the curved surface and the image plane is set.
 
 ```
  U L
@@ -98,4 +96,61 @@ The image plane is defined last.
  PY,0.0                                                                                                                               
  EOS         
 ```
-U L tells Zoa this is the start of the lens system update.  CHG 2 tells Zoa that surface 2 is to change
+U L tells Zoa this is the start of the lens system update.  CHG 2 tells Zoa that surface 2 is to change, and PY states that the marginal ray height in the Y direction should be 0.  If the thickness is not quite right (eg if I had entered 20.0 above) it will adjust the thickness accordingly.  This could be checked by entering the command RTG ALL and checking the thickness.
+
+ In the next part of this example, we will optimize the conic constant to minimize spherical aberration.  Even though we could analytically calculate this, for the sake of introducing the optimization features it is included here.
+
+To start, define our variable
+```
+MERIT
+SA3 0 1
+EOS
+```
+
+This defines a single merit function that is third order spherical aberration (in the y direction).
+
+Now define the variable
+```
+VARIABLES
+CC 8
+EOS
+```
+
+If you use the command VB, you will see the value of the conic constant that was entered in (-2.295).  Now try to optimize this variable:
+
+```
+ITER
+PFIND
+ITER
+```
+
+Now if you run VB, you will see the conic constant is now -2.29527.  A slight change, which makes sense since we know the answer should be close to -n^2.
+
+Now we can do some analysis.  The standard plot command is VIECO, or is available in the UI menu under Lens/Lens Draw
+
+```
+VIECO
+```
+
+![image](https://github.com/jnez137/zoa/assets/19627888/70651ddc-980a-4e7b-afb5-b1d255f1be2c)
+
+We can also compute the spot size vs field.  Because of the aspherical correction, the spot size approaches 0 at the center of the field.
+
+```
+SPR
+```
+![image](https://github.com/jnez137/zoa/assets/19627888/83dd5071-1d28-406d-9f8d-4891fc50ce7a)
+
+(Note:  There is a bug here - the x axis units should be angle in degrees, not mm.  Oops).
+
+We can also see that at the edge of the field, the spot size is dominated by coma.
+
+```
+FOB 1
+SPD
+PLTSPD
+```
+
+![image](https://github.com/jnez137/zoa/assets/19627888/a82421ad-3969-4f58-bda1-77c001ecc567)
+
+This is the end of this example.  Hope it gives you a taste of what is possible with the software.  For more information about the commands used, please see the KDP-2 manual in the /Library/Manuals directory of the repository. 

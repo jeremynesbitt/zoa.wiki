@@ -11,7 +11,9 @@ To evaluate this in Zoa, first construct the lens system with the approximate ra
  ```
  LENS                                                                                                                                
  WV,0.6350,0.4861,0.6563                                                                                                                 
- WV2,0.0,0.0,0.0,0.0,0.0                                                                                                                   
+ WV2,0.0,0.0,0.0,0.0,0.0
+ SPTWT,1.0,0.0,0.0,0.0,0.0                                                                                                                 
+ SPTWT2,0.0,0.0,0.0,0.0,0.0                                                                                                                   
  UNITS MM                                                                                                                             
  SAY,10.0                                                                                                                              
  CV,0.0                                                                                                                                
@@ -33,7 +35,7 @@ To evaluate this in Zoa, first construct the lens system with the approximate ra
  ```               
 
 Let's walk through this in a bit more detail.   
-The first two lines set the wavelength of the system.  In this example, we are only using a single wavelength (.635um), so the other values don't matter as the spectral weight will be set to zero for the other wavelengths (more on this in a future example).  
+The first four lines set the wavelength of the system.  In this example, we are only using a single wavelength (.635um), so the other values don't matter as the spectral weight is set to zero for the other wavelengths.    
 The third line (UNITS MM) tell Zoa that the units of the following surface radii / thickness are in mm.
 
 SAY defines the size of the input beam (10mm)
@@ -75,4 +77,25 @@ The image plane is defined last.
  AIR                                                                                                                                  
  EOS 
 ```
- EOS tells Zoa that this is the end of the lens system.   
+ EOS tells Zoa that this is the end of the surface inputs.
+
+ The last lines turn on real ray aiming (more on this in a future example) and specify that the system is focal. 
+  
+ ```
+ AIMRAY ON                                                                                                                           
+ AIMRAY OFFSET,0.0,0.0,0.0                                                                                                               
+ MODE FOCAL                                                                                                                           
+       
+ ```
+ 
+
+
+ In the next part of this example, we will optimize the conic constant to minimize spherical aberration.  Even though we could analytically calculate this, for the sake of introducing the optimization features it is included here.
+
+```
+ U L
+ CHG,2.0                                                                                                                                                                                                       
+ PY,0.0                                                                                                                               
+ EOS         
+```
+U L tells Zoa this is the start of the lens system update.  CHG 2 tells Zoa that surface 2 is to change

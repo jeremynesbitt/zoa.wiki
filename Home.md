@@ -1,8 +1,9 @@
 Here you will find some tutorials to make it easier to understand how to use the software.  
 
+**Building from source:** see [[Building Zoa]].
 
 Some general notes:   
-List of most commands are in the Manual (https://github.com/jnez137/zoa/blob/main/Library/Manuals/Manual.pdf)
+List of most commands are in the Manual (https://github.com/jeremynesbitt/zoa/blob/main/Library/Manuals/Manual.pdf)
 
 New Commands not in documentation:   
 * EDIT - opens UI lens editor (which is still many many critical features).  

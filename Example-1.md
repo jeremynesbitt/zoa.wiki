@@ -2,7 +2,7 @@ This example will exercise some of the functionality to create a simple lens sys
 
 To run this example, type res macro:EX1 in the command line at the bottom of the Zoa window, or select EX1 from Macro/Macro Operations using the Run command.  We go through all the commands used in the macro in this example as an introduction to some of the features that are available.
 
-![image](https://github.com/jnez137/zoa/assets/19627888/e90109ac-2a7d-4919-9af2-327ea69a368e)
+![Lens Editor Interface](images/EX1_MainUI.png)
 
 For a collimated source, it is possible to construct a single aspherical lens that has zero spherical aberration on axis.  For a Plano-convex lens, the asphere conic constant should be equal to -n^2, where n is the index of refraction of the material. 
 
